@@ -1,0 +1,366 @@
+[2026-06-12T16:24:32.636772] Error in process_cam_frames_async: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 898, in process_cam_frames_async
+    supabase.storage.from_('media').upload(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        path=storage_path,
+        ^^^^^^^^^^^^^^^^^^
+        file=f.read(),
+        ^^^^^^^^^^^^^^
+        file_options={"content-type": "image/jpeg"}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 592, in upload
+    return self._upload_or_update("POST", path_parts, file, file_options)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 564, in _upload_or_update
+    response = self._request(
+        method, ["object", self.id, *path], files=files, headers=headers, data=_data
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 72, in _request
+    response = self._client.request(
+        method,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno -2] Name or service not known
+
+[2026-06-12T16:24:40.495950] Error in process_cam_frames_async: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 898, in process_cam_frames_async
+    supabase.storage.from_('media').upload(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        path=storage_path,
+        ^^^^^^^^^^^^^^^^^^
+        file=f.read(),
+        ^^^^^^^^^^^^^^
+        file_options={"content-type": "image/jpeg"}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 592, in upload
+    return self._upload_or_update("POST", path_parts, file, file_options)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 564, in _upload_or_update
+    response = self._request(
+        method, ["object", self.id, *path], files=files, headers=headers, data=_data
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 72, in _request
+    response = self._client.request(
+        method,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno -2] Name or service not known
+
+[2026-06-12T16:29:29.116121] Error in process_cam_frames_async: [Errno -2] Name or service not known
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 101, in handle_request
+    raise exc
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 78, in handle_request
+    stream = self._connect(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno -2] Name or service not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 898, in process_cam_frames_async
+    supabase.storage.from_('media').upload(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        path=storage_path,
+        ^^^^^^^^^^^^^^^^^^
+        file=f.read(),
+        ^^^^^^^^^^^^^^
+        file_options={"content-type": "image/jpeg"}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 592, in upload
+    return self._upload_or_update("POST", path_parts, file, file_options)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 564, in _upload_or_update
+    response = self._request(
+        method, ["object", self.id, *path], files=files, headers=headers, data=_data
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/storage3/_sync/file_api.py", line 72, in _request
+    response = self._client.request(
+        method,
+    ...<4 lines>...
+        **kwargs,
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno -2] Name or service not known
+
+[2026-06-12T16:42:40.204259] Error in process_command vision capture: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 602, in process_command
+    base_url = request.host_url.rstrip('/')
+               ^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 519, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+
+[2026-06-12T16:44:56.073809] Error in process_command vision capture: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 602, in process_command
+    base_url = request.host_url.rstrip('/')
+               ^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 519, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+
+[2026-06-12T21:42:36.846252] Error in process_command vision capture: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 641, in process_command
+    base_url = request.host_url.rstrip('/')
+               ^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 519, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+
+[2026-06-12T21:44:05.718581] Error in process_command vision capture: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 641, in process_command
+    base_url = request.host_url.rstrip('/')
+               ^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 519, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+
+[2026-06-12T21:45:18.435630] Error in process_command vision capture: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 641, in process_command
+    base_url = request.host_url.rstrip('/')
+               ^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 519, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+
+[2026-06-12T21:47:09.645977] Error in process_command vision capture: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+Traceback (most recent call last):
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/app.py", line 641, in process_command
+    base_url = request.host_url.rstrip('/')
+               ^^^^^^^^^^^^^^^^
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "/home/tigo/Desktop/Myprojects/MetaGlasses/backend/venv/lib/python3.13/site-packages/werkzeug/local.py", line 519, in _get_current_object
+    raise RuntimeError(unbound_message) from None
+RuntimeError: Working outside of request context.
+
+This typically means that you attempted to use functionality that needed
+an active HTTP request. Consult the documentation on testing for
+information about how to avoid this problem.
+
